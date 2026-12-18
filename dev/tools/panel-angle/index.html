@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solar Panel Angle Calculator | Solar Tools</title>
+<meta name="description" content="Find the best solar panel tilt angle for your ZIP code, city or latitude: all-year, winter and summer angles, with a chart of the noon sun.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tool.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<header class="top"><h1>Solar Panel Angle Calculator</h1>
+<p class="sub">Find the best tilt for your solar panels by ZIP code, city or latitude, with separate angles for all year, winter and summer.</p></header>
+<div class="card">
+<p class="lead">Type a US ZIP code, a city and state like Denver, CO, or your latitude (negative for south). You get the tilt for winter, summer and all year, and where the noon sun lands on the panel.</p>
+<div class="acols"><div class="acol">
+<div class="arow">
+<input id="aloc" list="cities" placeholder="ZIP, City, ST, or latitude like 45.8" aria-label="City or latitude" value="Miami Beach">
+<button class="btn pri" id="ago">Show my angles</button>
+<button class="btn" id="agps">Use my location</button>
+</div>
+<datalist id="cities"></datalist>
+<p class="amsg" id="amsg"></p>
+<div class="tilts">
+<button class="tl" data-s="all" aria-pressed="true"><span>Best all year</span><b id="t-all">–</b></button>
+<button class="tl" data-s="win" aria-pressed="false"><span>Winter tilt</span><b id="t-win">–</b></button>
+<button class="tl" data-s="sum" aria-pressed="false"><span>Summer tilt</span><b id="t-sum">–</b></button>
+</div>
+<p class="hint">Tap a tilt to see it on the chart.</p>
+</div><div class="acol">
+<svg class="chart" id="achart" viewBox="0 0 400 220" role="img" aria-label="Side view of a tilted panel and the noon sun"></svg>
+<div class="legend"><span><i></i>Noon sun</span></div>
+<p class="read" id="aread"></p>
+</div></div>
+<p style="margin:14px 0 0"><a id="tosize" href="/tools/solar-calculator/">Size a solar system for this location &rarr;</a></p>
+</div>
+<div class="ad-slot" role="complementary" aria-label="Advertisement">Ad slot (dev placeholder)</div>
+<div class="prose">
+<h2>How to use this calculator</h2>
+<ol>
+<li>Enter a US ZIP code, a city and state such as Denver, CO, or your latitude. Southern-hemisphere latitudes are negative.</li>
+<li>Read the three tilt angles: best all year, winter and summer.</li>
+<li>Tap a tilt to see where the noon sun lands on the panel in the chart.</li>
+<li>Set your panels to the tilt that matches how you use your power (see below).</li>
+</ol>
+
+<h2>How it works</h2>
+<p>The noon sun sits at a different height through the year because Earth's axis is tilted about 23.44&deg;. At the equinoxes the noon sun is (90&deg; minus your latitude) above the horizon. At the winter solstice it is 23.44&deg; lower, and at the summer solstice it is 23.44&deg; higher.</p>
+<p>A panel collects the most light when it faces the sun head-on. That gives three simple rules: the all-year tilt equals your latitude, the winter tilt is your latitude plus 23.44&deg; (up to a vertical 90&deg;), and the summer tilt is your latitude minus 23.44&deg; (never less than flat).</p>
+
+<h2>Example</h2>
+<p>At 40&deg; latitude, the all-year tilt is 40&deg;, the winter tilt is about 63&deg; and the summer tilt is about 17&deg;. On the winter solstice the noon sun there is only about 26.6&deg; above the horizon, which is why a steeper winter tilt catches so much more light.</p>
+
+<h2>Fixed or adjustable mount?</h2>
+<p><strong>Fixed panels:</strong> use the all-year tilt. If you rely on solar mostly in winter, as many off-grid systems do, lean toward the winter tilt, since winter is when power is scarcest.</p>
+<p><strong>Adjustable panels:</strong> switch to the winter tilt around the fall equinox and back to the summer tilt around the spring equinox. A few adjustments a year is enough.</p>
+<p><strong>Direction:</strong> point panels at true south in the northern hemisphere and true north in the southern. A compass shows magnetic north, so correct for your local magnetic declination.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How much does a few degrees off matter?</summary><p>Very little. Being 10&deg; off the ideal tilt costs under 2% of the light at solar noon, so do not worry about hitting the angle exactly.</p></details>
+<details><summary>Should I match my roof pitch?</summary><p>Often that is the practical choice. Mounting flush to the roof is simpler and cheaper, and if the pitch is close to your all-year tilt, you lose very little. Tilt brackets only pay off when the roof angle is far from the ideal.</p></details>
+<details><summary>Does a steeper tilt help with snow?</summary><p>Yes. A steeper panel sheds snow more easily, which is another reason to favor the winter tilt in snowy climates.</p></details>
+<details><summary>What if my panels face east or west?</summary><p>They still work, though you generally lose some output compared with facing the equator. East and west facing panels spread production across the morning and afternoon, which can suit some households.</p></details>
+<h2>Related calculators</h2>
+</div>
+<ul class="related">
+<li><a id="tosize" href="/tools/solar-calculator/"><strong>Quick Solar Calculator</strong><br><span class="note">Panels, battery, inverter and cables.</span></a></li>
+<li><a href="/tools/battery-runtime/"><strong>Battery Runtime Calculator</strong><br><span class="note">How long a battery bank runs a load.</span></a></li>
+<li><a href="/tools/wire-size/"><strong>Wire Size Calculator</strong><br><span class="note">Cable size for a DC run by voltage drop.</span></a></li>
+</ul>
+
+<p class="fine">Estimates based on the noon sun position. They are a guide, not a yield forecast. Have a qualified person check any mounting design.</p>
+</div></main>
+<footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; <!-- TODO year and owner name -->2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
+<script src="/assets/location.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let lat=25.79,sel='all';const TILT=23.44;
+function setMsg(t,info){const e=$('amsg');e.textContent=t||'';e.className='amsg'+(info?' i':'')}
+function drawAngle(){
+ const a=Math.abs(lat),rad=d=>d*Math.PI/180;
+ const T={all:a,win:Math.min(90,a+TILT),sum:Math.max(0,a-TILT)};
+ const ALT={all:90-a,win:90-a-TILT,sum:90-Math.abs(a-TILT)};
+ ['all','win','sum'].forEach(k=>$('t-'+k).textContent=Math.round(T[k])+'°');
+ const th=T[sel],alt=ALT[sel],sign=(sel==='sum'&&a<TILT)?-1:1;
+ const F=[250,190],B=[F[0]-130*Math.cos(rad(th)),F[1]-130*Math.sin(rad(th))],M=[(F[0]+B[0])/2,(F[1]+B[1])/2];
+ const n=[Math.sin(rad(th)),-Math.cos(rad(th))];
+ const north=lat<0,aim=north?'north':'south';
+ let s='<line x1="10" y1="190" x2="390" y2="190" stroke="var(--mute)" stroke-width="1.5"/>';
+ s+='<text x="390" y="208" text-anchor="end" font-size="11" fill="var(--mute)">equator side</text><text x="10" y="208" font-size="11" fill="var(--mute)">pole side</text>';
+ s+='<line x1="'+F[0]+'" y1="'+F[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>';
+ 
+ let read;
+ if(alt>0){
+  const len=105,S=[M[0]+sign*len*Math.cos(rad(alt)),Math.max(16,M[1]-len*Math.sin(rad(alt)))];
+  s+='<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+M[0]+'" y2="'+M[1]+'" stroke="var(--sun)" stroke-width="3"/>';
+  s+='<circle cx="'+S[0]+'" cy="'+S[1]+'" r="10" fill="var(--sun)"/>';
+  const sd=[sign*Math.cos(rad(alt)),-Math.sin(rad(alt))];
+  const c=Math.max(-1,Math.min(1,n[0]*sd[0]+n[1]*sd[1])),off=Math.acos(c)*180/Math.PI;
+  const when={all:'at the equinox',win:'on the winter solstice',sum:'on the summer solstice'}[sel];
+  read='Noon sun '+when+' is '+alt.toFixed(0)+'° above the horizon. At a '+th.toFixed(0)+'° tilt facing true '+aim+', it hits the panel '+off.toFixed(0)+'° off head-on, so the panel gets about '+Math.round(Math.max(0,c)*100)+'% of full strength.';
+ }else{
+  read='The sun does not rise at noon on the winter solstice at this latitude, so there is no winter noon angle to aim for. Use the all-year or summer tilt.';
+ }
+ $('achart').innerHTML=s;$('aread').textContent=read;
+}
+$('cities').innerHTML=Loc.names().map(c=>'<option value="'+c+'">').join('');
+function toSize(){const v=$('aloc').value.trim();$('tosize').href='/tools/solar-calculator/'+(v?'?loc='+encodeURIComponent(v):'')}
+function go(){
+ const r=Loc.find($('aloc').value);
+ if(r.error){setMsg(r.error);return}
+ lat=r.lat;setMsg(r.note,1);drawAngle();toSize();
+}
+$('ago').onclick=go;
+$('aloc').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('agps').onclick=()=>{
+ if(!navigator.geolocation){setMsg('Location is not available here. Type a city or latitude.');return}
+ setMsg('Looking up your location\u2026');
+ navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;$('aloc').value=lat.toFixed(2);setMsg('');drawAngle();toSize()},()=>setMsg('Could not get your location. Type a city or latitude.'),{timeout:8000});
+};
+document.querySelectorAll('.tl').forEach(b=>b.onclick=()=>{sel=b.dataset.s;document.querySelectorAll('.tl').forEach(x=>x.setAttribute('aria-pressed',x===b));drawAngle()});
+const q=new URLSearchParams(location.search).get('loc');
+if(q)$('aloc').value=q;
+go();
+</script>
+</body>
+</html>
