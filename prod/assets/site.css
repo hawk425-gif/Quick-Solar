@@ -1,0 +1,31 @@
+:root{--bg:#eef1ec;--panel:#fbfcfa;--ink:#16302b;--mute:#566a64;--line:#cdd6cf;--sun:#e8a800;--sunink:#2a1f00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--panel:#152622;--ink:#e6efe9;--mute:#97aba3;--line:#28403a;--sun:#f0b90b;--sunink:#2a1f00;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--ink)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.site-head{background:var(--panel);border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;font-size:20px;text-decoration:none}
+.brand b{color:var(--sun)}
+nav a{margin-left:16px;text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+main{padding:28px 0 48px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:32px 0 8px}
+.lead{color:var(--mute);max-width:70ch}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:10px}
+.crumbs a{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+.prose{max-width:72ch}
+.prose li{margin:4px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;list-style:none}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none}
+.related a:hover{border-color:var(--sun)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+/* Reserve space for ads so the page does not jump when they load. Dev shows a dashed placeholder only. */
+.ad-slot{min-height:100px;margin:22px 0;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px}
+.site-foot{border-top:1px solid var(--line);background:var(--panel);padding:22px 0;font-size:14px;color:var(--mute)}
+.site-foot a{color:var(--mute);margin-right:14px}
