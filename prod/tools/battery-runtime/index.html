@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battery Runtime Calculator | Solar Tools</title>
+<meta name="description" content="Free battery runtime calculator: enter amp-hours, voltage and load in watts to see how long your battery bank will run, in hours and days.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="canonical" href="https://calculators.solar/tools/battery-runtime/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solar Tools">
+<meta property="og:title" content="Battery Runtime Calculator | Solar Tools">
+<meta property="og:description" content="Free battery runtime calculator: enter amp-hours, voltage and load in watts to see how long your battery bank will run, in hours and days.">
+<meta property="og:url" content="https://calculators.solar/tools/battery-runtime/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Battery Runtime Calculator", "url": "https://calculators.solar/tools/battery-runtime/", "description": "Free battery runtime calculator: enter amp-hours, voltage and load in watts to see how long your battery bank will run, in hours and days.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://calculators.solar/"}, {"@type": "ListItem", "position": 2, "name": "Battery Runtime Calculator", "item": "https://calculators.solar/tools/battery-runtime/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<header class="top"><h1>Battery Runtime Calculator</h1>
+<p class="sub">Find out how long your battery bank will run a load, from the battery's amp-hours, voltage and the watts you draw.</p></header>
+<div class="grid">
+<div class="card">
+<div class="pane on">
+<label>Battery capacity (Ah)<span>Amp-hours of one battery</span><input id="ah" type="number" min="0" step="1" value="200"></label>
+<label>Battery voltage (V)<span>Nominal voltage of one battery</span><select id="volt"><option value="12.8" selected>12.8 V (12 V lithium)</option><option value="25.6">25.6 V (24 V lithium)</option><option value="51.2">51.2 V (48 V lithium)</option></select></label>
+<label>Number of batteries<span>Identical batteries in the bank</span><input id="nb" type="number" min="1" step="1" value="1"></label>
+<label>Wired in<span>Parallel adds amp-hours, series adds volts</span><select id="wire"><option value="parallel">Parallel</option><option value="series">Series</option></select></label>
+<label>Battery chemistry<span>Sets a typical usable percentage</span><select id="chem"><option value="lfp">Lithium LFP (LiFePO&#8324;)</option><option value="nmc">Lithium NMC</option><option value="lead">Lead-acid (AGM, gel, flooded)</option></select></label>
+<label>Usable capacity (%)<span>How much you allow yourself to use</span><input id="dod" type="number" min="10" max="100" step="1" value="90"></label>
+<label>Load (W)<span>Total watts you are running</span><input id="load" type="number" min="0" step="10" value="300"></label>
+<label>Hours of use per day<span>For days between charges</span><input id="hrs" type="number" min="0" max="24" step="0.5" value="8"></label>
+<label style="flex-direction:row;align-items:center;gap:8px;grid-column:1/-1"><input id="ac" type="checkbox" checked style="width:auto"> Load runs through an inverter (AC loads)</label>
+<label>Inverter efficiency (%)<span>Modern units: 90 to 97</span><input id="ieff" type="number" min="50" max="100" step="0.5" value="95"></label>
+</div>
+<div class="btns"><button class="btn" id="reset">Reset</button></div>
+</div>
+<div class="card res" aria-live="polite">
+<p class="plain" id="plain"></p>
+<div class="big">
+<div><span class="k">Battery bank</span><b id="o-cap">–</b><em id="o-capn">–</em></div>
+<div><span class="k">Usable energy</span><b id="o-use">–</b><em id="o-usen">–</em></div>
+<div><span class="k">Runtime</span><b id="o-run">–</b><em id="o-runn">–</em></div>
+<div><span class="k">Battery current</span><b id="o-amp">–</b><em id="o-ampn">–</em></div>
+</div>
+<ul class="notes" id="notes"></ul>
+</div>
+</div>
+<div class="prose">
+<h2>How to use this calculator</h2>
+<ol>
+<li>Enter one battery's amp-hours and voltage, then how many you have and whether they are wired in series or parallel.</li>
+<li>Pick the chemistry. The usable percentage fills in, and you can change it.</li>
+<li>Enter the load in watts. Tick the inverter box if the load is AC, so inverter losses are counted.</li>
+<li>Read the runtime. Add your hours of use per day to see how many days the bank lasts between charges.</li>
+</ol>
+<h2>How it works</h2>
+<p>Stored energy in watt-hours is amp-hours times volts. Multiply by the usable percentage to get the energy you can actually draw. If the load is AC, the battery has to supply a little more than the load itself, so the load is divided by the inverter's efficiency. Runtime is usable energy divided by that battery-side power.</p>
+<p>Wiring in parallel adds amp-hours and keeps the voltage. Wiring in series adds voltage and keeps the amp-hours. Either way, the total energy is the same.</p>
+<h2>Example</h2>
+<p>One 200 Ah, 12.8 V lithium battery holds 2.56 kWh. At 90% usable, that is about 2.30 kWh. A 300 W AC load through a 95% efficient inverter pulls about 316 W from the battery, or around 24.7 A. Runtime is 2,304 Wh divided by 316 W, which is about 7 hours 18 minutes. Used 8 hours a day, that is roughly 0.9 days between charges.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the difference between Ah and Wh?</summary><p>Amp-hours measure charge, and watt-hours measure energy. Multiply amp-hours by the battery voltage to get watt-hours, which lets you compare batteries of different voltages.</p></details>
+<details><summary>Why does my battery run for less time than the math says?</summary><p>Cold weather, age, a high discharge rate and wiring losses all reduce real runtime. Lead-acid batteries are hit hardest when drained quickly. Treat the result as a best case and allow a margin.</p></details>
+<details><summary>How much of the battery should I use?</summary><p>Lithium iron phosphate batteries are commonly used down to 80 to 90%. Lead-acid batteries last longest when you use only about half. Your battery maker's data sheet has the exact limits.</p></details>
+<details><summary>Should I include the inverter?</summary><p>Yes, for anything on an AC outlet. The inverter wastes a few percent as heat, and it also draws a small amount of power even with no load connected, which this calculator does not include.</p></details>
+<h2>Related calculators</h2>
+</div>
+<ul class="related">
+<li><a href="/tools/solar-calculator/"><strong>System Size Calculator</strong><br><span class="note">Panels, battery, inverter and cables.</span></a></li>
+<li><a href="/tools/panel-angle/"><strong>Solar Panel Angle Calculator</strong><br><span class="note">Best tilt by ZIP, city or latitude.</span></a></li>
+<li><a href="/tools/wire-size/"><strong>Battery Wire Size Calculator</strong><br><span class="note">Cable size for a DC run by voltage drop.</span></a></li>
+</ul>
+<p class="fine">Estimates only. Real runtime depends on temperature, battery age and how fast the battery is drained.</p>
+
+</div></main>
+<footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; 2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=1)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ids=['ah','volt','nb','wire','chem','dod','load','ac','ieff','hrs'];
+const defaults={};ids.forEach(i=>defaults[i]=$(i).type==='checkbox'?$(i).checked:$(i).value);
+function hm(h){let t=Math.floor(h),m=Math.round((h-t)*60);if(m===60){t++;m=0}return t+' h '+m+' min'}
+function run(){
+ const g=i=>parseFloat($(i).value)||0;
+ const nb=Math.max(1,Math.round(g('nb'))),series=$('wire').value==='series';
+ const V=g('volt')*(series?nb:1),Ah=g('ah')*(series?1:nb);
+ const dod=g('dod')/100,ac=$('ac').checked,ieff=g('ieff')/100;
+ const wh=V*Ah,usable=wh*dod,load=g('load'),dc=ac&&ieff>0?load/ieff:load;
+ const amps=V?dc/V:0,hrs=dc?usable/dc:0,use=g('hrs'),days=(dc&&use)?usable/(dc*use):0;
+ $('o-cap').innerHTML=f(wh/1000,2)+'<i>kWh</i>';$('o-capn').textContent=f(Ah,0)+' Ah at '+f(V,1)+' V';
+ $('o-use').innerHTML=f(usable/1000,2)+'<i>kWh</i>';$('o-usen').textContent=f(dod*100,0)+'% usable';
+ $('o-run').innerHTML=hrs?hm(hrs):'–';$('o-runn').textContent=f(hrs,1)+' hours in total';
+ $('o-amp').innerHTML=f(amps,1)+'<i>A</i>';$('o-ampn').textContent=f(dc,0)+' W from the battery';
+ $('plain').textContent=nb+(nb>1?' batteries ('+(series?'in series':'in parallel')+', ':' battery (')+f(Ah,0)+' Ah at '+f(V,1)+' V) will run a '+f(load,0)+' W load for about '+hm(hrs)+'.'+(days?' At '+f(use,0)+' hours of use a day, that is about '+f(days,1)+' days between charges.':'');
+ const n=[];
+ if(Ah&&amps>Ah)n.push('The load draws more than 1C ('+f(amps,0)+' A on a '+f(Ah,0)+' Ah bank). Check your battery\u2019s maximum continuous discharge rating, and expect less runtime.');
+ if($('chem').value==='lead'&&amps>Ah/5)n.push('Lead-acid batteries lose usable capacity when drained quickly, so real runtime will be shorter than this estimate.');
+ if(V<=12.8&&dc>2000)n.push('A load of '+f(dc,0)+' W on a '+f(V,1)+' V system pulls '+f(amps,0)+' A. Consider 24 or 48 V.');
+ $('notes').innerHTML=n.map(x=>'<li>'+x+'</li>').join('');
+}
+$('chem').onchange=()=>{$('dod').value=$('chem').value==='lead'?50:$('chem').value==='nmc'?85:90;run()};
+ids.forEach(i=>$(i).addEventListener('input',run));
+$('reset').onclick=()=>{ids.forEach(i=>{if($(i).type==='checkbox')$(i).checked=defaults[i];else $(i).value=defaults[i]});run()};
+run();
+</script>
+</body>
+</html>
