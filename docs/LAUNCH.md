@@ -25,5 +25,8 @@
 ## 6. Search Console
 - Add `calculators.solar` as a property (Domain verification works through Cloudflare DNS), then submit `https://calculators.solar/sitemap.xml`.
 
-## 7. AdSense (later)
-- Apply only once the content is solid. Then add `prod/ads.txt` (see `docs/ads.txt.example`), the consent tool, and the ad code. Follow `docs/ADSENSE_CHECKLIST.md`.
+## 7. AdSense
+- The AdSense snippet is already in the head of every prod page, and `prod/ads.txt` holds the publisher line.
+- After launch, check in AdSense that the site is verified and that ads.txt is found (can take a day or two).
+- Add the consent message for EU and UK visitors in AdSense (Privacy & messaging) before ads go live.
+- Follow `docs/ADSENSE_CHECKLIST.md`. No ad units yet: add ad slots only after approval.
