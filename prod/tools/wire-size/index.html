@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battery Wire Size Calculator | Solar Tools</title>
+<meta name="description" content="Free wire size calculator for 12, 24 and 48 volt DC runs: get the cable size from current, length and voltage drop, in AWG or mm2.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="canonical" href="https://calculators.solar/tools/wire-size/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solar Tools">
+<meta property="og:title" content="Battery Wire Size Calculator | Solar Tools">
+<meta property="og:description" content="Free wire size calculator for 12, 24 and 48 volt DC runs: get the cable size from current, length and voltage drop, in AWG or mm2.">
+<meta property="og:url" content="https://calculators.solar/tools/wire-size/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Battery Wire Size Calculator", "url": "https://calculators.solar/tools/wire-size/", "description": "Free wire size calculator for 12, 24 and 48 volt DC runs: get the cable size from current, length and voltage drop, in AWG or mm2.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://calculators.solar/"}, {"@type": "ListItem", "position": 2, "name": "Battery Wire Size Calculator", "item": "https://calculators.solar/tools/wire-size/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<header class="top"><h1>Battery Wire Size Calculator</h1>
+<p class="sub">Find the cable size for a low-voltage DC run from its current, length, and the voltage drop you can accept.</p>
+<div id="unitbox" class="unitbox"></div></header>
+<div class="grid">
+<div class="card">
+<div class="pane on">
+<label>System voltage (V)<span>Nominal DC voltage of the circuit</span><select id="volt"><option>12</option><option>24</option><option>48</option></select></label>
+<label>Enter<span>Current or power for the circuit</span><select id="mode"><option value="a">Current (A)</option><option value="w">Power (W)</option></select></label>
+<label><span class="lt" id="inl">Current (A)</span><span>Maximum continuous value</span><input id="inp" type="number" min="0" step="1" value="40"></label>
+<label><span class="lt" id="lenl">One-way length (ft)</span><span>Source to load. The return path is added for you.</span><input id="len" type="number" min="0" step="1" value="10"></label>
+<label>Maximum voltage drop (%)<span>3 is common, 1 to 2 for battery cables</span><select id="drop"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+<label>Conductor<span>Cable material</span><select id="mat"><option value="cu">Copper</option><option value="al">Aluminium</option></select></label>
+</div>
+<div class="btns"><button class="btn" id="reset">Reset</button></div>
+</div>
+<div class="card res" aria-live="polite">
+<p class="plain" id="plain"></p>
+<div class="big">
+<div><span class="k">Current</span><b id="o-cur">–</b><em id="o-curn">–</em></div>
+<div><span class="k">Minimum size</span><b id="o-need">–</b><em id="o-needn">–</em></div>
+<div><span class="k">Cable to use</span><b id="o-size">–</b><em id="o-sizen">–</em></div>
+<div><span class="k">Voltage drop</span><b id="o-drop">–</b><em id="o-dropn">–</em></div>
+</div>
+<ul class="notes" id="notes"></ul>
+</div>
+</div>
+<div class="prose">
+<h2>How to use this calculator</h2>
+<ol>
+<li>Choose the system voltage, then enter the current in amps, or the power in watts.</li>
+<li>Enter the one-way distance from the source to the load. Use the US/Metric switch for feet or metres.</li>
+<li>Pick the voltage drop you can accept and the cable material.</li>
+<li>Read the cable size, the actual voltage drop and the power wasted as heat.</li>
+</ol>
+<h2>How it works</h2>
+<p>Current flows out and back, so the voltage drop depends on twice the one-way length. The minimum cross-section in mm&sup2; is the material's resistivity times twice the length times the current, divided by the allowed voltage drop. Copper is 0.0172 and aluminium 0.0282 ohm mm&sup2; per metre.</p>
+<p>The calculator picks the smallest standard size that meets the voltage-drop target and stays within a typical current limit for DC battery and solar wiring. Where one cable is not enough, it adds parallel cables per side. The current limits are typical chart values for short runs, not electrical-code ratings.</p>
+<h2>Example</h2>
+<p>A 12 V circuit carrying 40 A over 10 ft one way, with a 3% drop allowed on copper, can lose 0.36 V. That needs at least about 11.7 mm&sup2;, so the next size up is 6 AWG (13.3 mm&sup2;). The real drop is about 2.6% (0.32 V), which wastes roughly 13 W as heat.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Why is the length doubled?</summary><p>The current has to travel to the load and come back. The voltage drop happens along both the positive and negative cables, so both count.</p></details>
+<details><summary>How much voltage drop is acceptable?</summary><p>Around 3% is a common limit for branch circuits. Battery-to-inverter cables are usually kept to 1 or 2%, because the currents are high and low-voltage losses add up fast.</p></details>
+<details><summary>Why do low-voltage systems need such thick cables?</summary><p>For the same power, a lower voltage means more current, and voltage drop grows with current. Moving from 12 V to 48 V cuts the current to a quarter, so it allows much thinner cable.</p></details>
+<details><summary>Does this replace the electrical code?</summary><p>No. It is a planning tool for low-voltage DC runs. Mains wiring, and any installation that must pass inspection, has to follow your local code and your equipment's instructions.</p></details>
+<details><summary>What about fuses?</summary><p>A fuse or breaker protects the cable, not the load, so its rating must not exceed what the cable can safely carry. Fit it as close to the battery as you can.</p></details>
+<h2>Related calculators</h2>
+</div>
+<ul class="related">
+<li><a href="/tools/solar-calculator/"><strong>System Size Calculator</strong><br><span class="note">Panels, battery, inverter and cables.</span></a></li>
+<li><a href="/tools/panel-angle/"><strong>Solar Panel Angle Calculator</strong><br><span class="note">Best tilt by ZIP, city or latitude.</span></a></li>
+<li><a href="/tools/battery-runtime/"><strong>Battery Runtime Calculator</strong><br><span class="note">How long a battery bank runs a load.</span></a></li>
+</ul>
+<p class="fine">Estimates only. Have a qualified person check wiring, fusing and local code before you build.</p>
+
+</div></main>
+<footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; 2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
+<script src="/assets/units.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=1)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const U=()=>Units.get();
+/* Typical short-run chart values for DC battery and solar wiring. Not electrical-code ampacity. */
+const AWG=[['14',2.08,20],['12',3.31,25],['10',5.26,35],['8',8.37,50],['6',13.3,75],['4',21.2,100],['2',33.6,150],['1/0',53.5,170],['2/0',67.4,230],['3/0',85,265],['4/0',107.2,300]];
+function ampOf(a){if(a<=AWG[0][1])return AWG[0][2]*a/AWG[0][1];for(let i=1;i<AWG.length;i++){if(a<=AWG[i][1]){const p=AWG[i-1],q=AWG[i];return p[2]+(q[2]-p[2])*(a-p[1])/(q[1]-p[1])}}return AWG[AWG.length-1][2]}
+const MET=[2.5,4,6,10,16,25,35,50,70,95].map(a=>[a+' mm\u00b2',a,Math.floor(ampOf(a))]);
+const RHO={cu:0.0172,al:0.0282};
+function pick(list,need,I){for(let n=1;n<=4;n++){const s=list.find(x=>x[1]*n>=need&&x[2]*n>=I);if(s)return{s:s,n:n}}return null}
+let lastU=U();
+function lenLabel(){$('lenl').textContent='One-way length ('+(U()==='m'?'m':'ft')+')'}
+function run(){
+ const g=i=>parseFloat($(i).value)||0;
+ const V=g('volt'),mode=$('mode').value;
+ const I=mode==='w'?(V?g('inp')/V:0):g('inp');
+ const Lm=U()==='m'?g('len'):g('len')*0.3048,pct=g('drop'),rho=RHO[$('mat').value];
+ const dv=V*pct/100,need=dv?rho*2*Lm*I/dv:0;
+ const r=pick(U()==='m'?MET:AWG.map(a=>[a[0]+' AWG',a[1],a[2]]),need,I);
+ $('inl').textContent=mode==='w'?'Power (W)':'Current (A)';
+ $('o-cur').innerHTML=f(I,1)+'<i>A</i>';$('o-curn').textContent='drawn by the load';
+ $('o-need').innerHTML=f(need,1)+'<i>mm\u00b2</i>';$('o-needn').textContent='minimum for '+f(pct,0)+'% drop';
+ if(!r){
+  $('o-size').textContent='Too large';$('o-sizen').textContent='over 4 parallel 4/0';
+  $('o-drop').textContent='–';$('o-dropn').textContent='';
+  $('plain').textContent='This current and distance need more than four parallel 4/0 cables per side. Raise the system voltage, shorten the run or split the load.';
+  $('notes').innerHTML='';return;
+ }
+ const area=r.s[1]*r.n,real=rho*2*Lm*I/area,rp=V?real/V*100:0,loss=real*I;
+ const label=r.s[0]+(U()==='m'?'':' ('+f(r.s[1],1)+' mm\u00b2)');
+ $('o-size').textContent=(r.n>1?r.n+' \u00d7 ':'')+r.s[0];$('o-sizen').textContent=r.n>1?'parallel, per side':(U()==='m'?'copper or aluminium as chosen':f(r.s[1],1)+' mm\u00b2');
+ $('o-drop').innerHTML=f(rp,1)+'<i>%</i>';$('o-dropn').textContent=f(real,2)+' V, '+f(loss,0)+' W lost';
+ $('plain').textContent='For '+f(I,0)+' A over '+f(g('len'),0)+' '+(U()==='m'?'m':'ft')+' one way at '+f(V,0)+' V, use '+(r.n>1?r.n+' parallel runs of ':'')+label+' '+($('mat').value==='cu'?'copper':'aluminium')+' cable. Voltage drop will be about '+f(rp,1)+'% ('+f(real,2)+' V), wasting about '+f(loss,0)+' W.';
+ const n=[];
+ if(r.n>1)n.push('Parallel cables must match in size and length. Check that '+r.n+' lugs fit your terminals.');
+ if(need>0&&r.s[2]*r.n>=I&&r.s[1]*r.n<need*1.0001)n.push('Check the result: the size chosen is just short of the voltage-drop target.');
+ if(I>0&&r.s[2]*r.n<I*1.25)n.push('The cable is close to its current limit. Consider stepping up one size for heat and long life.');
+ n.push('Fuse the circuit to protect the wire: the fuse rating must not exceed what the cable can carry.');
+ $('notes').innerHTML=n.map(x=>'<li>'+x+'</li>').join('');
+}
+window.addEventListener('unitschange',()=>{
+ const v=parseFloat($('len').value)||0;
+ $('len').value=lastU==='us'?(v*0.3048).toFixed(1):(v/0.3048).toFixed(0);
+ lastU=U();lenLabel();run();
+});
+['volt','mode','inp','len','drop','mat'].forEach(i=>$(i).addEventListener('input',run));
+$('reset').onclick=()=>{$('volt').value='12';$('mode').value='a';$('inp').value='40';$('len').value=U()==='m'?'3':'10';$('drop').value='3';$('mat').value='cu';run()};
+if(U()==='m')$('len').value='3';
+lenLabel();run();
+</script>
+</body>
+</html>

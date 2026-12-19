@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System Size Calculator | Solar Tools</title>
+<meta name="description" content="Free solar calculator: enter your location and daily energy use to size your panels, battery bank, inverter, charge controller and cables.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="canonical" href="https://calculators.solar/tools/solar-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solar Tools">
+<meta property="og:title" content="System Size Calculator | Solar Tools">
+<meta property="og:description" content="Free solar calculator: enter your location and daily energy use to size your panels, battery bank, inverter, charge controller and cables.">
+<meta property="og:url" content="https://calculators.solar/tools/solar-calculator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "System Size Calculator", "url": "https://calculators.solar/tools/solar-calculator/", "description": "Free solar calculator: enter your location and daily energy use to size your panels, battery bank, inverter, charge controller and cables.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://calculators.solar/"}, {"@type": "ListItem", "position": 2, "name": "System Size Calculator", "item": "https://calculators.solar/tools/solar-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<header class="top"><h1>System Size Calculator</h1>
+<p class="sub">Enter your location and typical daily usage to get a starting point for panels, batteries, inverters, and cables. Additional options are available to fine-tune your calculations.</p>
+<div id="unitbox" class="unitbox"></div></header>
+<div class="grid">
+<div class="card">
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-p="0">Basics</button>
+<button class="tab" role="tab" aria-selected="false" data-p="1">Site details</button>
+<button class="tab" role="tab" aria-selected="false" data-p="2">Equipment</button>
+<button class="tab" role="tab" aria-selected="false" data-p="3">Losses</button>
+</div>
+
+<div class="pane on">
+<label style="grid-column:1/-1">Location<span>ZIP code, City, ST, or latitude. Fills in sun hours and temperature.</span><input id="aloc" list="cities" placeholder="ZIP, City, ST, or latitude like 45.8" autocomplete="off"></label>
+<p class="amsg" id="amsg"></p>
+<datalist id="cities"></datalist>
+<label>Typical daily use<span>Pick a size to fill in load, or type your own below</span>
+<select id="size"><option value="c">Custom</option><option value="5">5 kWh</option><option value="10">10 kWh</option><option value="15" selected>15 kWh</option><option value="30">30 kWh</option><option value="50">50 kWh</option><option value="75">75 kWh</option><option value="100">100 kWh</option></select></label>
+<label>Daily energy (kWh)<span>Total per day, from your bill or appliance list</span><input id="kwh" type="number" min="0" step="0.1" value="15"></label>
+<label>Peak load (W)<span>Most you draw at one moment</span><input id="peak" type="number" min="0" step="50" value="2400"></label>
+<label>Surge load (W)<span>Motor, pump or compressor start-up</span><input id="surge" type="number" min="0" step="50" value="4800"></label>
+<label>Backup duration (hours)<span>How long to run on battery alone</span><input id="hours" type="number" min="0" step="1" value="4"></label>
+</div>
+
+<div class="pane">
+<label>Climate<span>Fills in typical sun hours and temperature</span>
+<select id="region"><option value="5.5,86">Tropical</option><option value="5,79">Subtropical</option><option value="4.2,59" selected>Temperate</option><option value="6.5,95">Arid / desert</option><option value="3,41">Polar / Nordic</option><option value="custom">Custom (from location)</option></select></label>
+<label>Peak sun hours<span>Use your worst month for year-round cover</span><input id="psh" type="number" min="0.5" step="0.1" value="4.2"></label>
+<label><span class="lt" id="tlab">Ambient temperature (°F)</span><span>Average while the sun is up</span><input id="temp" type="number" step="1" value="59"></label>
+<label>Shading (%)<span>Trees, buildings, roof clutter</span><input id="shade" type="number" min="0" max="90" step="1" value="5"></label>
+<label>Soiling (%)<span>Dust and dirt on the glass</span><input id="soil" type="number" min="0" max="50" step="1" value="3"></label>
+</div>
+
+<div class="pane">
+<label>Panel wattage (W)<span>Nameplate rating of one panel</span><input id="pw" type="number" min="50" step="10" value="550"></label>
+<label>Battery chemistry
+<select id="btype"><option value="90,95">Lithium LFP (LiFePO₄)</option><option value="85,92">Lithium NMC</option><option value="50,85">Lead-acid AGM / gel</option><option value="50,82">Tubular lead-acid</option></select></label>
+<label>Depth of discharge (%)<span>LFP 80–90, lead-acid about 50</span><input id="dod" type="number" min="10" max="100" step="1" value="90"></label>
+<label>System voltage (V)
+<select id="volt"><option>12</option><option>24</option><option selected>48</option><option>110</option></select></label>
+<label>Inverter type
+<select id="itype"><option value="hybrid">Hybrid (grid and battery)</option><option value="off">Off-grid (battery only)</option><option value="tie">Grid-tie (no battery)</option></select></label>
+</div>
+
+<div class="pane">
+<label>Inverter efficiency (%)<span>Modern units: 94–97</span><input id="ieff" type="number" min="70" max="100" step="0.5" value="95"></label>
+<label>Battery round-trip efficiency (%)<span>Fills in from chemistry</span><input id="beff" type="number" min="60" max="100" step="1" value="95"></label>
+<label>Cable loss (%)<span>Under 2 for short, thick runs</span><input id="cable" type="number" min="0" max="15" step="0.5" value="2"></label>
+<label>Mismatch loss (%)<span>Panel-to-panel variation</span><input id="mism" type="number" min="0" max="15" step="0.5" value="2"></label>
+<label>Safety margin (%)<span>Covers ageing and bad weather</span><input id="margin" type="number" min="0" max="60" step="1" value="15"></label>
+</div>
+
+<div class="btns"><button class="btn" id="reset">Reset</button><button class="btn pri" id="copy">Copy summary</button></div>
+</div>
+
+<div class="card res" aria-live="polite">
+<p class="plain" id="plain"></p>
+<div class="big">
+<div><span class="k">Solar array</span><b id="o-kwp">–<i>kWp</i></b><em id="o-pan">–</em></div>
+<div><span class="k">Battery</span><b id="o-bat">–<i>kWh</i></b><em id="o-ah">–</em></div>
+<div><span class="k">Inverter</span><b id="o-inv">–<i>kW</i></b><em id="o-kva">–</em></div>
+<div><span class="k">Daily generation</span><b id="o-gen">–<i>kWh</i></b><em id="o-mon">–</em></div>
+</div>
+<div class="cov"><div id="covbar"></div></div>
+<div class="covt" id="covt"></div>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Spec</th><th>Qty</th><th>Notes</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<ul class="notes" id="notes"></ul>
+</div>
+</div>
+
+
+
+<div class="prose">
+<h2>How to use this calculator</h2>
+<ol>
+<li>Enter your location as a ZIP code, a city and state, or a latitude. Sun hours and temperature fill in for you.</li>
+<li>Pick a typical daily use, or type your own daily kWh. Check the peak and surge loads and how many hours of backup you want.</li>
+<li>Read the plain-English summary and the parts table.</li>
+<li>Open the Site details, Equipment and Losses tabs to fine-tune. Every change updates the results straight away.</li>
+</ol>
+
+<h2>How the numbers are worked out</h2>
+<p><strong>Solar array.</strong> Daily energy is divided by sun hours and by the system efficiency, then a safety margin is added. System efficiency multiplies the losses from shading, dirt, cables, panel mismatch, heat and the inverter, plus a battery loss weighted by how much of your energy passes through the battery.</p>
+<p><strong>Battery bank.</strong> The backup load is taken as 60% of your peak load. Multiply by your backup hours to get the energy you need, then divide by the depth of discharge and the round-trip efficiency to get the bank size.</p>
+<p><strong>Inverter.</strong> The larger of 1.25 times your peak load or half your surge load, rounded up to a standard size.</p>
+<p><strong>Charge controller.</strong> Array watts divided by system voltage, plus 25%, rounded up to a standard size.</p>
+<p><strong>Battery cable.</strong> The current is the inverter's power divided by the system voltage and efficiency. Single cables are sized up to 4/0 AWG. Above that, the calculator adds parallel cables on each side.</p>
+
+<h2>Example</h2>
+<p>Take a home using 15 kWh a day, with 4.2 peak sun hours, a 59&deg;F average temperature, 550 W panels, a 48 V lithium (LiFePO&#8324;) battery and a hybrid inverter. Peak load is 2,400 W, surge is 4,800 W and you want 4 hours of backup.</p>
+<ul>
+<li>Overall system efficiency comes out near 80%, including a heat-loss factor of 0.96.</li>
+<li>The array works out to about 5.17 kWp, so 10 panels (5.5 kWp). That makes roughly 18.4 kWh a day.</li>
+<li>The battery bank is about 6.7 kWh.</li>
+<li>The inverter is 3 kW, and the charge controller is about 143 A, so a 150 A unit.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Which sun hours should I use?</summary><p>An annual average suits a grid-tied system. If you depend on solar through winter, or you are off the grid, use the figure for your worst month, because that is when production runs shortest.</p></details>
+<details><summary>Why is a 48 V system better than 12 V for big loads?</summary><p>For the same power, a 48 V system carries a quarter of the current of a 12 V system. That means thinner cables, smaller losses and fewer parallel runs.</p></details>
+<details><summary>Why does lead-acid need a bigger bank than lithium?</summary><p>Lead-acid batteries last longest when you use only about half their capacity, while lithium iron phosphate can safely use 80 to 90%. The same usable energy therefore needs roughly twice the lead-acid capacity.</p></details>
+<details><summary>Is the battery sized for a full day of use?</summary><p>No. It is sized for the backup window you choose, at 60% of your peak load. For all-day autonomy, raise the backup hours.</p></details>
+<details><summary>How accurate are these results?</summary><p>They are good starting estimates. Sun hours, losses and loads vary from site to site, so treat the output as a starting point and have a qualified person check the design before you buy or build.</p></details>
+<h2>Related calculators</h2>
+</div>
+<ul class="related">
+<li><a id="toangle" href="/tools/panel-angle/"><strong>Solar Panel Angle Calculator</strong><br><span class="note">Best tilt by ZIP, city or latitude.</span></a></li>
+<li><a href="/tools/battery-runtime/"><strong>Battery Runtime Calculator</strong><br><span class="note">How long a battery bank runs a load.</span></a></li>
+<li><a href="/tools/wire-size/"><strong>Battery Wire Size Calculator</strong><br><span class="note">Cable size for a DC run by voltage drop.</span></a></li>
+</ul>
+
+<p class="fine">Estimates only. Have a qualified installer check the final design, fusing and local code before you buy parts. Temperature loss assumes cells run 36 °F above ambient and lose 0.22 % per °F over 77 °F. Battery losses count against solar output in proportion to how much energy passes through the battery (60 % off-grid, 30 % hybrid, none grid-tie). Backup load is taken as 60 % of peak.</p>
+</div></main>
+<footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; 2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
+<script src="/assets/units.js"></script>
+<script src="/assets/location.js"></script>
+<script>
+
+const $=id=>document.getElementById(id);
+const U=()=>Units.get();
+const toT=f=>U()==='m'?Math.round((f-32)*5/9):Math.round(f);
+const fromT=v=>U()==='m'?v*9/5+32:v;
+let lastU=U();
+function tLabel(){$('tlab').textContent='Ambient temperature (\u00b0'+(U()==='m'?'C':'F')+')'}
+window.addEventListener('unitschange',()=>{const v=parseFloat($('temp').value)||0;const fv=lastU==='m'?v*9/5+32:v;lastU=U();$('temp').value=toT(fv);tLabel();run()});
+const ids=['kwh','peak','surge','hours','region','psh','temp','shade','soil','pw','btype','dod','volt','itype','ieff','beff','cable','mism','margin'];
+const defaults={};ids.forEach(i=>defaults[i]=$(i).value);
+const sz=$('size');
+sz.onchange=()=>{if(sz.value==='c')return;const k=+sz.value,pk=Math.round(k*1000*0.85/16*3/50)*50;$('kwh').value=k;$('peak').value=pk;$('surge').value=pk*2;run()};
+$('kwh').addEventListener('input',()=>{const v=String(+$('kwh').value);sz.value=['5','10','15','30','50','75','100'].includes(v)?v:'c'});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+ document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==t.dataset.p))});
+$('region').onchange=()=>{if($('region').value==='custom')return;const [p,t]=$('region').value.split(',');$('psh').value=p;$('temp').value=toT(+t);run()};
+$('btype').onchange=()=>{const [d,e]=$('btype').value.split(',');$('dod').value=d;$('beff').value=e;run()};
+ids.forEach(i=>$(i).addEventListener('input',run));
+
+$('reset').onclick=()=>{ids.forEach(i=>$(i).value=defaults[i]);$('temp').value=toT(59);sz.value='15';run()};
+let summary='';
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy not available'}setTimeout(()=>$('copy').textContent='Copy summary',1600)};
+
+const f=(n,d=1)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const up=(n,list)=>list.find(x=>x>=n)||Math.ceil(n/10)*10;
+const CB=[[75,'6',13.3],[100,'4',21.2],[150,'2',33.6],[170,'1/0',53.5],[230,'2/0',67.4],[265,'3/0',85],[300,'4/0',107.2]];
+
+function run(){
+ const g=i=>parseFloat($(i).value)||0;
+ const kwh=g('kwh'),peak=g('peak'),surge=g('surge'),hrs=g('hours'),psh=Math.max(g('psh'),0.1),pw=Math.max(g('pw'),1),V=g('volt');
+ const dod=g('dod')/100,beff=g('beff')/100,ieff=g('ieff')/100,type=$('itype').value;
+ const tempF=1-Math.max(0,(fromT(g('temp'))-32)*5/9+20-25)*0.004;
+ const share=type==='off'?0.6:type==='hybrid'?0.3:0;
+ const eff=(1-g('shade')/100)*(1-g('soil')/100)*(1-g('cable')/100)*(1-g('mism')/100)*tempF*ieff*(1-share*(1-beff));
+ const kwp=kwh/(psh*eff)*(1+g('margin')/100);
+ const panels=Math.max(1,Math.ceil(kwp*1000/pw)),arr=panels*pw/1000;
+ const gen=arr*psh*eff,cov=kwh?gen/kwh:0;
+ const hasBat=type!=='tie';
+ const cap=hasBat?(peak*0.6/1000*hrs)/(dod*beff||1):0;
+ const invReq=Math.max(peak*1.25,surge/2)/1000;
+ const invStd=up(invReq,[1,1.5,2,3,3.6,5,6,8,10,12,15,20,30,50,100,200]);
+ const kva=invStd/0.9;
+ const ccA=arr*1000/V*1.25,ccStd=up(ccA,[20,30,40,60,80,100,120,150,200,250]);
+ const busA=invStd*1000/(V*ieff);
+ let cb=null,nr=1;
+ if(hasBat){for(nr=1;nr<=4;nr++){cb=CB.find(c=>c[0]*nr>=busA);if(cb)break}if(!cb)nr=0}
+ const roof=panels*pw*0.0042;
+
+ $('o-kwp').innerHTML=f(arr,2)+'<i>kWp</i>';$('o-pan').textContent=panels+' × '+pw+' W';
+ $('o-bat').innerHTML=hasBat?f(cap,1)+'<i>kWh</i>':'–';$('o-ah').textContent=hasBat?f(cap*1000/V,0)+' Ah at '+V+' V':'No battery';
+ $('o-inv').innerHTML=f(invStd,1)+'<i>kW</i>';$('o-kva').textContent=f(kva,1)+' kVA continuous';
+ $('o-gen').innerHTML=f(gen,1)+'<i>kWh</i>';$('o-mon').textContent=f(gen*30,0)+' kWh per month';
+ $('covbar').style.width=Math.min(100,cov*100)+'%';
+ $('plain').textContent='You need about '+panels+' × '+pw+' W panels ('+f(arr,2)+' kWp)'+(hasBat?', a '+f(cap,1)+' kWh battery bank':'')+', a '+f(invStd,1)+' kW inverter'+(hasBat?' and a '+ccStd+' A charge controller':'')+'. That makes about '+f(gen,1)+' kWh a day.';
+ $('covt').textContent='Array covers '+f(cov*100,0)+'% of daily use at '+f(eff*100,0)+'% system efficiency.';
+
+ const rows=[
+  ['Solar panels',pw+' W each',panels,f(arr,2)+' kWp total, about '+(U()==='m'?f(roof,0)+' m²':f(roof*10.764,0)+' ft²')+' of roof'],
+  ['Battery bank',hasBat?f(cap,1)+' kWh usable-adjusted':'None',hasBat?f(cap*1000/V,0)+' Ah':'–',hasBat?'Sized for '+hrs+' h at '+f(peak*0.6/1000,2)+' kW, '+f(dod*100,0)+'% DOD':'Grid-tie only'],
+  ['Inverter',f(invStd,1)+' kW',1,type==='hybrid'?'Hybrid, '+f(surge/1000,1)+' kW surge needs a unit rated for it':type==='off'?'Off-grid inverter-charger':'Grid-tie'],
+  ['Charge controller',hasBat?ccStd+' A MPPT':'Not needed',hasBat?1:'–',hasBat?f(ccA,0)+' A calculated at '+V+' V, +25%':'Inverter handles MPPT'],
+  ['Battery cable',hasBat?(cb?cb[1]+' AWG ('+cb[2]+' mm²)':'Over 4/0 limit'):'–',hasBat?(nr===1?'2 (+ and -)':(nr*2)+' ('+nr+' per side)'):'–',hasBat?(cb?f(busA,0)+' A continuous'+(nr>1?', '+nr+' parallel cables per side':'; keep runs short'):f(busA,0)+' A is beyond 4 parallel 4/0 cables. Use several inverters or battery sets.'):'–']
+ ];
+ $('rows').innerHTML=rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+
+ const n=[];
+ if(surge&&surge<peak)n.push('Surge load is below peak load. Check both numbers.');
+ if(hasBat&&V<=24&&invStd>3)n.push('A '+f(invStd,1)+' kW inverter on '+V+' V draws about '+f(busA,0)+' A. Consider 48 V.');
+ if(cov<1)n.push('Panel rounding and losses leave generation below daily use.');
+ if(hasBat&&dod>0.9)n.push('Depth of discharge above 90% shortens battery life.');
+ if(hasBat&&nr>1)n.push('Parallel battery cables must match in size and length. Check that '+nr+' lugs fit your inverter and busbar terminals.');
+ if(hasBat&&!cb)n.push('Current is above what 4 parallel 4/0 cables should carry. Use a higher system voltage or split the load across several inverters.');
+ if(g('shade')>15)n.push('Shading over 15% usually costs more than the number suggests, because panels in a string pull each other down.');
+ $('notes').innerHTML=n.map(x=>'<li>'+x+'</li>').join('');
+
+ summary='Solar sizing: '+panels+' x '+pw+' W ('+f(arr,2)+' kWp); battery '+(hasBat?f(cap,1)+' kWh / '+f(cap*1000/V,0)+' Ah at '+V+' V':'none')+'; inverter '+f(invStd,1)+' kW; '+(hasBat?'controller '+ccStd+' A; ':'')+'daily generation '+f(gen,1)+' kWh.';
+}
+function setMsg(t,info){const e=$('amsg');e.textContent=t||'';e.className='amsg'+(info?' i':'')}
+$('cities').innerHTML=Loc.names().map(c=>'<option value="'+c+'">').join('');
+function toAngle(){const v=$('aloc').value.trim();$('toangle').href='/tools/panel-angle/'+(v?'?loc='+encodeURIComponent(v):'')}
+function applyLoc(){
+ const r=Loc.find($('aloc').value);
+ if(r.error){setMsg(r.error);return}
+ const s=Loc.site(r.lat,r.st);
+ $('psh').value=s.psh;$('temp').value=toT(s.tempF);$('region').value=s.region;
+ setMsg(r.note+' Sun hours set to '+s.psh+' (annual average, rough) and temperature to '+toT(s.tempF)+(U()==='m'?' \u00b0C.':' \u00b0F.'),1);
+ toAngle();run();
+}
+$('aloc').addEventListener('change',applyLoc);
+$('aloc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyLoc()}});
+if(U()==='m'){$('temp').value=toT(59);tLabel()}
+const q=new URLSearchParams(location.search).get('loc');
+if(q){$('aloc').value=q;applyLoc()}
+toAngle();
+run();
+</script>
+</body>
+</html>
