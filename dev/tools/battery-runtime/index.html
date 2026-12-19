@@ -18,7 +18,7 @@
 <div class="card">
 <div class="pane on">
 <label>Battery capacity (Ah)<span>Amp-hours of one battery</span><input id="ah" type="number" min="0" step="1" value="200"></label>
-<label>Battery voltage (V)<span>Nominal, such as 12.8 for a 12 V lithium</span><input id="volt" type="number" min="1" step="0.1" value="12.8"></label>
+<label>Battery voltage (V)<span>Nominal voltage of one battery</span><select id="volt"><option value="12.8" selected>12.8 V (12 V lithium)</option><option value="25.6">25.6 V (24 V lithium)</option><option value="51.2">51.2 V (48 V lithium)</option></select></label>
 <label>Number of batteries<span>Identical batteries in the bank</span><input id="nb" type="number" min="1" step="1" value="1"></label>
 <label>Wired in<span>Parallel adds amp-hours, series adds volts</span><select id="wire"><option value="parallel">Parallel</option><option value="series">Series</option></select></label>
 <label>Battery chemistry<span>Sets a typical usable percentage</span><select id="chem"><option value="lfp">Lithium LFP (LiFePO&#8324;)</option><option value="nmc">Lithium NMC</option><option value="lead">Lead-acid (AGM, gel, flooded)</option></select></label>
