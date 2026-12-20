@@ -36,5 +36,72 @@ function site(lat,st){
  return {psh:psh,tempF:tempF,region:region};
 }
 function names(){return Object.keys(CITIES).concat(Object.values(US).map(v=>v[1]))}
-return {find:find,site:site,names:names};
+const BASE='/assets/data/';
+const cache={};
+function load(name){
+ if(!cache[name])cache[name]=fetch(BASE+name+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ return cache[name];
+}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function bucket(n){const c=n[0];return /[a-z]/.test(c)?c:null}
+const ALIAS={uk:'gb'};
+function zipState(z3){let st=null;ZR.forEach(r=>{if(r[0]<=z3)st=r[1]});return STL[st]?st:null}
+let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+function country(cc){try{return DN&&DN.of(cc)||cc}catch(e){return cc}}
+function label(r){return r[2]?r[0]+', '+r[2]:r[0]+', '+country(r[1])}
+function qmatch(r,q){return r[2].toLowerCase()===q||r[1].toLowerCase()===q||norm(country(r[1]))===q}
+async function city(raw){
+ const parts=raw.split(',').map(norm).filter(Boolean);
+ if(!parts.length)return null;
+ let name=parts[0],qual=ALIAS[parts.slice(1).join(' ')]||parts.slice(1).join(' ');
+ const tryName=async(n,q)=>{
+  const b=bucket(n);if(!b||n.length<2)return [];
+  const d=await load('c-'+b);if(!d)return [];
+  let rows=d.filter(r=>norm(r[0])===n);
+  if(q)rows=rows.filter(r=>qmatch(r,q));
+  return rows;
+ };
+ let rows=await tryName(name,qual);
+ if(!rows.length&&!qual){
+  const m=name.match(/^(.+) ([a-z]{2})$/);
+  if(m){const q2=ALIAS[m[2]]||m[2];rows=await tryName(m[1],q2);if(rows.length)qual=q2}
+ }
+ if(!rows.length)return null;
+ const r=rows[0],st=r[1]==='US'&&STL[r[2]]?r[2]:null;
+ return {lat:r[3],lon:r[4],st:st,note:'Using '+r[3].toFixed(2)+'\u00b0 for '+label(r)+'.'+(rows.length>1&&!qual?' Other places share this name, such as '+rows.slice(1).sort((a,b)=>(b[1]==='US')-(a[1]==='US')).slice(0,3).map(label).join('; ')+'. Type one of those, with its state or country, to choose another.':'')};
+}
+async function resolve(raw){
+ raw=(raw||'').trim();
+ if(!raw)return find(raw);
+ const m=raw.match(/^(\d{5})(?:[ -]?\d{4})?$/);
+ if(m){
+  const z=m[1],d=await load('zip-'+z[0]);
+  if(d&&d[z]!=null){const lat=d[z][0]/100,lon=d[z][1]/100,st=lat>0?zipState(+z.slice(0,3)):null;return {lat:lat,lon:lon,st:st,note:'ZIP '+z+' is at latitude '+lat.toFixed(2)+'\u00b0'+(st?' ('+st+')':'')+'.'}}
+  return find(raw);
+ }
+ if(/^-?[\d.]+\s*[nsNS]?$/.test(raw))return find(raw);
+ return (await city(raw))||find(raw);
+}
+async function suggest(raw){
+ const n=norm(String(raw||'').split(',')[0]);
+ if(n.length<2)return [];
+ const b=bucket(n);if(!b)return [];
+ const d=await load('c-'+b);if(!d)return [];
+ const out=[],seen={};
+ const hits=d.filter(r=>norm(r[0]).indexOf(n)===0);
+ hits.sort((a,b)=>(b[1]==='US')-(a[1]==='US'));
+ for(let i=0;i<hits.length&&out.length<8;i++){const l=label(hits[i]);if(!seen[l]){seen[l]=1;out.push(l)}}
+ return out;
+}
+async function sun(lat,lon){
+ if(lat==null||lon==null||typeof fetch!=='function')return null;
+ try{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  const r=await fetch('/api/sun?lat='+lat+'&lon='+lon,{signal:c.signal});clearTimeout(t);
+  if(!r.ok)return null;
+  const d=await r.json();
+  return d&&d.ok&&d.monthly&&d.monthly.length===12?d:null;
+ }catch(e){return null}
+}
+return {find:find,site:site,names:names,resolve:resolve,suggest:suggest,sun:sun};
 })();
