@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
+     crossorigin="anonymous"></script>
 <title>System Size Calculator | Solar Tools</title>
 <meta name="description" content="Free solar calculator: enter your location and daily energy use to size your panels, battery bank, inverter, charge controller and cables.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,8 +19,6 @@
 <meta property="og:url" content="https://calculators.solar/tools/solar-calculator/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "System Size Calculator", "url": "https://calculators.solar/tools/solar-calculator/", "description": "Free solar calculator: enter your location and daily energy use to size your panels, battery bank, inverter, charge controller and cables.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://calculators.solar/"}, {"@type": "ListItem", "position": 2, "name": "System Size Calculator", "item": "https://calculators.solar/tools/solar-calculator/"}]}]</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
-     crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
@@ -50,7 +50,7 @@
 <div class="pane">
 <label>Climate<span>Fills in typical sun hours and temperature</span>
 <select id="region"><option value="5.5,86">Tropical</option><option value="5,79">Subtropical</option><option value="4.2,59" selected>Temperate</option><option value="6.5,95">Arid / desert</option><option value="3,41">Polar / Nordic</option><option value="custom">Custom (from location)</option></select></label>
-<label>Peak sun hours<span>Use your worst month for year-round cover</span><input id="psh" type="number" min="0.5" step="0.1" value="4.2"></label>
+<label>Peak sun hours<span>Filled in as your lowest month of the year from US government data. Check any month at <a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener">PVWatts</a>.</span><input id="psh" type="number" min="0.5" step="0.1" value="4.2"></label>
 <label><span class="lt" id="tlab">Ambient temperature (°F)</span><span>Average while the sun is up</span><input id="temp" type="number" step="1" value="59"></label>
 <label>Shading (%)<span>Trees, buildings, roof clutter</span><input id="shade" type="number" min="0" max="90" step="1" value="5"></label>
 <label>Soiling (%)<span>Dust and dirt on the glass</span><input id="soil" type="number" min="0" max="50" step="1" value="3"></label>
@@ -123,7 +123,7 @@
 </ul>
 
 <h2>Frequently asked questions</h2>
-<details><summary>Which sun hours should I use?</summary><p>An annual average suits a grid-tied system. If you depend on solar through winter, or you are off the grid, use the figure for your worst month, because that is when production runs shortest.</p></details>
+<details><summary>Which sun hours should I use?</summary><p>An annual average suits a grid-tied system. If you depend on solar through winter, or you are off the grid, use the figure for your worst month, because that is when production runs shortest. The US government's <a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener">PVWatts calculator</a> lists solar radiation for every month: enter your address, then use the lowest value in the Solar Radiation column, which is in the same units as sun hours.</p></details>
 <details><summary>Why is a 48 V system better than 12 V for big loads?</summary><p>For the same power, a 48 V system carries a quarter of the current of a 12 V system. That means thinner cables, smaller losses and fewer parallel runs.</p></details>
 <details><summary>Why does lead-acid need a bigger bank than lithium?</summary><p>Lead-acid batteries last longest when you use only about half their capacity, while lithium iron phosphate can safely use 80 to 90%. The same usable energy therefore needs roughly twice the lead-acid capacity.</p></details>
 <details><summary>Is the battery sized for a full day of use?</summary><p>No. It is sized for the backup window you choose, at 60% of your peak load. For all-day autonomy, raise the backup hours.</p></details>
@@ -136,7 +136,7 @@
 <li><a href="/tools/wire-size/"><strong>Battery Wire Size Calculator</strong><br><span class="note">Cable size for a DC run by voltage drop.</span></a></li>
 </ul>
 
-<p class="fine">Estimates only. Have a qualified installer check the final design, fusing and local code before you buy parts. Temperature loss assumes cells run 36 °F above ambient and lose 0.22 % per °F over 77 °F. Battery losses count against solar output in proportion to how much energy passes through the battery (60 % off-grid, 30 % hybrid, none grid-tie). Backup load is taken as 60 % of peak.</p>
+<p class="fine">Estimates only. Have a qualified installer check the final design, fusing and local code before you buy parts. Temperature loss assumes cells run 36 °F above ambient and lose 0.22 % per °F over 77 °F. Battery losses count against solar output in proportion to how much energy passes through the battery (60 % off-grid, 30 % hybrid, none grid-tie). Backup load is taken as 60 % of peak. Location lookup uses data from GeoNames (CC BY 4.0) and the US Census Bureau.</p>
 </div></main>
 <footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; 2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
 <script src="/assets/units.js"></script>
@@ -222,13 +222,26 @@ function run(){
 }
 function setMsg(t,info){const e=$('amsg');e.textContent=t||'';e.className='amsg'+(info?' i':'')}
 $('cities').innerHTML=Loc.names().map(c=>'<option value="'+c+'">').join('');
+let sT;$('aloc').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(async()=>{const l=await Loc.suggest($('aloc').value);if(l.length)$('cities').innerHTML=l.map(c=>'<option value="'+c+'">').join('')},180)});
 function toAngle(){const v=$('aloc').value.trim();$('toangle').href='/tools/panel-angle/'+(v?'?loc='+encodeURIComponent(v):'')}
-function applyLoc(){
- const r=Loc.find($('aloc').value);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+async function applyLoc(){
+ setMsg('Looking up the location\u2026',1);
+ const r=await Loc.resolve($('aloc').value);
  if(r.error){setMsg(r.error);return}
  const s=Loc.site(r.lat,r.st);
- $('psh').value=s.psh;$('temp').value=toT(s.tempF);$('region').value=s.region;
- setMsg(r.note+' Sun hours set to '+s.psh+' (annual average, rough) and temperature to '+toT(s.tempF)+(U()==='m'?' \u00b0C.':' \u00b0F.'),1);
+ const tU=toT(s.tempF),tTxt=tU+(U()==='m'?' \u00b0C':' \u00b0F');
+ setMsg(r.note+' Looking up solar data\u2026',1);
+ const sun=await Loc.sun(r.lat,r.lon);
+ let psh=s.psh,txt;
+ if(sun){
+  psh=Math.round(sun.min*10)/10;
+  txt=' Sun hours set to '+psh+', the lowest month ('+MONTHS[sun.minMonth-1]+'; annual average '+(Math.round(sun.annual*10)/10)+'), from US government PVWatts data at a tilt equal to your latitude.';
+ }else{
+  txt=' Sun hours set to '+psh+' (a rough annual average, because the government solar data was not available; check your lowest month at PVWatts).';
+ }
+ $('psh').value=psh;$('temp').value=tU;$('region').value=s.region;
+ setMsg(r.note+txt+' Temperature set to '+tTxt+'.',1);
  toAngle();run();
 }
 $('aloc').addEventListener('change',applyLoc);

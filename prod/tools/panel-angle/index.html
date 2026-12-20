@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+ <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
+     crossorigin="anonymous"></script>
 <title>Solar Panel Angle Calculator | Solar Tools</title>
 <meta name="description" content="Find the best solar panel tilt angle for your ZIP code, city or latitude: all-year, winter and summer angles, with a chart of the noon sun.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,8 +19,6 @@
 <meta property="og:url" content="https://calculators.solar/tools/panel-angle/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solar Panel Angle Calculator", "url": "https://calculators.solar/tools/panel-angle/", "description": "Find the best solar panel tilt angle for your ZIP code, city or latitude: all-year, winter and summer angles, with a chart of the noon sun.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://calculators.solar/"}, {"@type": "ListItem", "position": 2, "name": "Solar Panel Angle Calculator", "item": "https://calculators.solar/tools/panel-angle/"}]}]</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4894637276779909"
-     crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="/">Solar<b>Tools</b></a><nav aria-label="Main"><a href="/">Calculators</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
@@ -82,7 +82,7 @@
 <li><a href="/tools/wire-size/"><strong>Battery Wire Size Calculator</strong><br><span class="note">Cable size for a DC run by voltage drop.</span></a></li>
 </ul>
 
-<p class="fine">Estimates based on the noon sun position. They are a guide, not a yield forecast. Have a qualified person check any mounting design.</p>
+<p class="fine">Estimates based on the noon sun position. They are a guide, not a yield forecast. Have a qualified person check any mounting design. Location lookup uses data from GeoNames (CC BY 4.0) and the US Census Bureau.</p>
 </div></main>
 <footer class="site-foot"><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><p>&copy; 2026 Solar Tools. Estimates only. Not professional engineering advice.</p></div></footer>
 <script src="/assets/location.js"></script>
@@ -118,9 +118,11 @@ function drawAngle(){
  $('achart').innerHTML=s;$('aread').textContent=read;
 }
 $('cities').innerHTML=Loc.names().map(c=>'<option value="'+c+'">').join('');
+let sT;$('aloc').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(async()=>{const l=await Loc.suggest($('aloc').value);if(l.length)$('cities').innerHTML=l.map(c=>'<option value="'+c+'">').join('')},180)});
 function toSize(){const v=$('aloc').value.trim();$('tosize').href='/tools/solar-calculator/'+(v?'?loc='+encodeURIComponent(v):'')}
-function go(){
- const r=Loc.find($('aloc').value);
+async function go(){
+ setMsg('Looking up the location\u2026',1);
+ const r=await Loc.resolve($('aloc').value);
  if(r.error){setMsg(r.error);return}
  lat=r.lat;setMsg(r.note,1);drawAngle();toSize();
 }
