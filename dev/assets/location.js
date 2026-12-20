@@ -68,7 +68,7 @@ async function city(raw){
  }
  if(!rows.length)return null;
  const r=rows[0],st=r[1]==='US'&&STL[r[2]]?r[2]:null;
- return {lat:r[3],st:st,note:'Using '+r[3].toFixed(2)+'\u00b0 for '+label(r)+'.'+(rows.length>1&&!qual?' Other places share this name, such as '+rows.slice(1).sort((a,b)=>(b[1]==='US')-(a[1]==='US')).slice(0,3).map(label).join('; ')+'. Type one of those, with its state or country, to choose another.':'')};
+ return {lat:r[3],lon:r[4],st:st,note:'Using '+r[3].toFixed(2)+'\u00b0 for '+label(r)+'.'+(rows.length>1&&!qual?' Other places share this name, such as '+rows.slice(1).sort((a,b)=>(b[1]==='US')-(a[1]==='US')).slice(0,3).map(label).join('; ')+'. Type one of those, with its state or country, to choose another.':'')};
 }
 async function resolve(raw){
  raw=(raw||'').trim();
@@ -76,7 +76,7 @@ async function resolve(raw){
  const m=raw.match(/^(\d{5})(?:[ -]?\d{4})?$/);
  if(m){
   const z=m[1],d=await load('zip-'+z[0]);
-  if(d&&d[z]!=null){const lat=d[z]/100,st=lat>0?zipState(+z.slice(0,3)):null;return {lat:lat,st:st,note:'ZIP '+z+' is at latitude '+lat.toFixed(2)+'\u00b0'+(st?' ('+st+')':'')+'.'}}
+  if(d&&d[z]!=null){const lat=d[z][0]/100,lon=d[z][1]/100,st=lat>0?zipState(+z.slice(0,3)):null;return {lat:lat,lon:lon,st:st,note:'ZIP '+z+' is at latitude '+lat.toFixed(2)+'\u00b0'+(st?' ('+st+')':'')+'.'}}
   return find(raw);
  }
  if(/^-?[\d.]+\s*[nsNS]?$/.test(raw))return find(raw);
@@ -93,5 +93,15 @@ async function suggest(raw){
  for(let i=0;i<hits.length&&out.length<8;i++){const l=label(hits[i]);if(!seen[l]){seen[l]=1;out.push(l)}}
  return out;
 }
-return {find:find,site:site,names:names,resolve:resolve,suggest:suggest};
+async function sun(lat,lon){
+ if(lat==null||lon==null||typeof fetch!=='function')return null;
+ try{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  const r=await fetch('/api/sun?lat='+lat+'&lon='+lon,{signal:c.signal});clearTimeout(t);
+  if(!r.ok)return null;
+  const d=await r.json();
+  return d&&d.ok&&d.monthly&&d.monthly.length===12?d:null;
+ }catch(e){return null}
+}
+return {find:find,site:site,names:names,resolve:resolve,suggest:suggest,sun:sun};
 })();
